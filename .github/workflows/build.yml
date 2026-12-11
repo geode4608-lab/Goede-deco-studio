@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Android64
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Unpack mod source
+      run: unzip -o deco-studio-source.zip
+    - name: Build the mod
+      uses: geode-sdk/build-geode
+-mod@main
+      with:
+        target: Android64
+    - uses: actions/upload-artifact@v4
+      with:
+        name: geode-mod
+        path: ./build/*.geode
